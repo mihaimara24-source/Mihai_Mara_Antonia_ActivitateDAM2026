@@ -8,6 +8,9 @@ public class MuzeuMaritim implements Serializable {
     private String categorieBilet;
     private boolean areGhid;
 
+    public MuzeuMaritim() {
+    }
+
     public String getDenumire() { return denumire; }
     public void setDenumire(String denumire) { this.denumire = denumire; }
 

@@ -42,7 +42,12 @@ public class AdaugareMuzeuActivity extends AppCompatActivity {
             }
 
             Intent resultIntent = new Intent();
-            resultIntent.putExtra("muzeu", muzeu);
+            Bundle bundle = new Bundle();
+            bundle.putString("denumire", muzeu.getDenumire());
+            bundle.putInt("an", muzeu.getAnInfiintare());
+            bundle.putBoolean("ghid", muzeu.isAreGhid());
+            bundle.putString("categorie", muzeu.getCategorieBilet());
+            resultIntent.putExtras(bundle);
             setResult(RESULT_OK, resultIntent);
             finish();
         });
