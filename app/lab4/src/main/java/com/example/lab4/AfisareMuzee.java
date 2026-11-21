@@ -16,14 +16,10 @@ public class AfisareMuzee extends AppCompatActivity {
 
         ListView listView = findViewById(R.id.listViewMuzee);
         
-        ArrayList<MuzeuMaritim> listaMuzee = (ArrayList<MuzeuMaritim>) getIntent().getSerializableExtra("lista_muzee");
+        ArrayList<MuzeuMaritim> listaMuzee = getIntent().getParcelableArrayListExtra("lista_muzee");
         
         if (listaMuzee != null) {
-            ArrayAdapter<MuzeuMaritim> adapter = new ArrayAdapter<>(
-                    getApplicationContext(),
-                    android.R.layout.simple_list_item_1,
-                    listaMuzee
-            );
+            MuzeuAdapter adapter = new MuzeuAdapter(getApplicationContext(), listaMuzee);
             listView.setAdapter(adapter);
 
             listView.setOnItemClickListener((parent, view, position, id) -> {

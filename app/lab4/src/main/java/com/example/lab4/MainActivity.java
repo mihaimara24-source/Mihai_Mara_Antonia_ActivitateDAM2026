@@ -32,16 +32,13 @@ public class MainActivity extends AppCompatActivity {
                     if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                         Bundle extras = result.getData().getExtras();
                         if (extras != null) {
-                            MuzeuMaritim muzeu = new MuzeuMaritim();
-                            muzeu.setDenumire(extras.getString("denumire"));
-                            muzeu.setAnInfiintare(extras.getInt("an"));
-                            muzeu.setAreGhid(extras.getBoolean("ghid"));
-                            muzeu.setCategorieBilet(extras.getString("categorie"));
-
-                            listaMuzee.add(muzeu);
+                            MuzeuMaritim muzeu = extras.getParcelable("muzeu");
+                            if (muzeu != null) {
+                                listaMuzee.add(muzeu);
                                 
-                            tvRezultat.setText("Număr muzee adăugate: " + listaMuzee.size() + "\n\nUltimul adăugat:\n" + muzeu.toString());
-                            Toast.makeText(getApplicationContext(), "Muzeu adăugat în listă!", Toast.LENGTH_SHORT).show();
+                                tvRezultat.setText("Număr muzee adăugate: " + listaMuzee.size() + "\n\nUltimul adăugat:\n" + muzeu.toString());
+                                Toast.makeText(getApplicationContext(), "Muzeu adăugat în listă!", Toast.LENGTH_SHORT).show();
+                            }
                         }
                     }
                 }
@@ -54,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
         
         btnVeziLista.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AfisareMuzee.class);
-            intent.putExtra("lista_muzee", listaMuzee);
+            intent.putParcelableArrayListExtra("lista_muzee", listaMuzee);
             startActivity(intent);
         });
     }

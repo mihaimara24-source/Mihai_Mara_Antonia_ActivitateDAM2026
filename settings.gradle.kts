@@ -26,3 +26,4 @@ rootProject.name = "laboratorDAM"
 include(":app")
 include(":app:laborator2")
 include(":app:lab4")
+include(":app:lab8")
