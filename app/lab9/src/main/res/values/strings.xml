@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">lab9</string>
+    <string name="deschide_activitatea">Deschide activitatea</string>
+    <string name="introdu_numele_orasului">Introdu numele orasului</string>
+    <string name="cauta">Cauta</string>
+    <string name="se_cauta">Se cauta...</string>
+</resources>
