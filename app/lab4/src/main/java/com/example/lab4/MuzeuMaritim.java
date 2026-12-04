@@ -3,7 +3,15 @@ package com.example.lab4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "muzee")
 public class MuzeuMaritim implements Parcelable {
+
+    @PrimaryKey(autoGenerate = true)
+    private long id;
     private String denumire;
     private int anInfiintare;
     private String categorieBilet;
@@ -12,7 +20,9 @@ public class MuzeuMaritim implements Parcelable {
     public MuzeuMaritim() {
     }
 
+    @Ignore
     protected MuzeuMaritim(Parcel in) {
+        id = in.readLong();
         denumire = in.readString();
         anInfiintare = in.readInt();
         categorieBilet = in.readString();
@@ -30,6 +40,9 @@ public class MuzeuMaritim implements Parcelable {
             return new MuzeuMaritim[size];
         }
     };
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
 
     public String getDenumire() { return denumire; }
     public void setDenumire(String denumire) { this.denumire = denumire; }
@@ -50,6 +63,7 @@ public class MuzeuMaritim implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeLong(id);
         dest.writeString(denumire);
         dest.writeInt(anInfiintare);
         dest.writeString(categorieBilet);

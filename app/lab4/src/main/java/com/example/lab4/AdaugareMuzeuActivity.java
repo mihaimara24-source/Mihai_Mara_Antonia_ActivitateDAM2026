@@ -41,6 +41,10 @@ public class AdaugareMuzeuActivity extends AppCompatActivity {
                 muzeu.setCategorieBilet("Standard");
             }
 
+            MuzeuDao dao = AppDatabase.getInstance(this).muzeuDao();
+            long idGenerat = dao.insert(muzeu);
+            muzeu.setId(idGenerat);
+
             Intent resultIntent = new Intent();
             Bundle bundle = new Bundle();
             bundle.putParcelable("muzeu", muzeu);

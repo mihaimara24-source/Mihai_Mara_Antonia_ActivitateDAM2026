@@ -1,7 +1,6 @@
 package com.example.lab4;
 
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,24 +14,46 @@ public class AfisareMuzee extends AppCompatActivity {
         setContentView(R.layout.activity_afisare_muzee);
 
         ListView listView = findViewById(R.id.listViewMuzee);
-        
-        ArrayList<MuzeuMaritim> listaMuzee = getIntent().getParcelableArrayListExtra("lista_muzee");
-        
-        if (listaMuzee != null) {
-            MuzeuAdapter adapter = new MuzeuAdapter(getApplicationContext(), listaMuzee);
-            listView.setAdapter(adapter);
+        MuzeuDao dao = AppDatabase.getInstance(this).muzeuDao();
 
-            listView.setOnItemClickListener((parent, view, position, id) -> {
-                MuzeuMaritim muzeuSelectat = listaMuzee.get(position);
-                Toast.makeText(getApplicationContext(), muzeuSelectat.toString(), Toast.LENGTH_SHORT).show();
-            });
+        ArrayList<MuzeuMaritim> listaMuzee = new ArrayList<>(dao.getAll());
 
-            listView.setOnItemLongClickListener((parent, view, position, id) -> {
-                listaMuzee.remove(position);
-                adapter.notifyDataSetChanged();
-                Toast.makeText(getApplicationContext(), "Muzeu șters din listă!", Toast.LENGTH_SHORT).show();
-                return true;
-            });
+        ArrayList<MuzeuMaritim> dinIntent = getIntent().getParcelableArrayListExtra("lista_muzee");
+        if (dinIntent != null) {
+            for (MuzeuMaritim m : dinIntent) {
+                if (m.getId() == 0) {
+                    listaMuzee.add(m);
+                }
+            }
         }
+
+        MuzeuAdapter adapter = new MuzeuAdapter(getApplicationContext(), listaMuzee);
+        listView.setAdapter(adapter);
+
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            MuzeuMaritim muzeuSelectat = listaMuzee.get(position);
+
+            if (muzeuSelectat.getId() != 0) {
+                muzeuSelectat.setAreGhid(!muzeuSelectat.isAreGhid());
+                dao.update(muzeuSelectat);
+                adapter.notifyDataSetChanged();
+
+                MuzeuMaritim dinBd = dao.getById(muzeuSelectat.getId());
+                Toast.makeText(getApplicationContext(), dinBd.toString(), Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(getApplicationContext(), muzeuSelectat.toString(), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        listView.setOnItemLongClickListener((parent, view, position, id) -> {
+            MuzeuMaritim muzeu = listaMuzee.get(position);
+            if (muzeu.getId() != 0) {
+                dao.delete(muzeu);
+            }
+            listaMuzee.remove(position);
+            adapter.notifyDataSetChanged();
+            Toast.makeText(getApplicationContext(), "Muzeu șters!", Toast.LENGTH_SHORT).show();
+            return true;
+        });
     }
 }
