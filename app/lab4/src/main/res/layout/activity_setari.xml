@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".SetariActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dimensiune text (sp):" />
+
+    <EditText
+        android:id="@+id/etMarime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Culoare text:" />
+
+    <RadioGroup
+        android:id="@+id/rgCuloare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton android:id="@+id/rbNegru"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Negru" />
+
+        <RadioButton android:id="@+id/rbRosu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Roșu" />
+
+        <RadioButton android:id="@+id/rbAlbastru"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Albastru" />
+
+        <RadioButton android:id="@+id/rbVerde"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Verde" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnSalveazaSetari"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Salvează setările" />
+
+</LinearLayout>

@@ -12,6 +12,7 @@
         android:layout_height="wrap_content"
         android:text="Adaugă Muzeu Maritim"/>
 
+
     <Button
         android:id="@+id/btnVeziLista"
         android:layout_width="match_parent"
@@ -19,12 +20,18 @@
         android:layout_marginTop="8dp"
         android:text="Vezi Lista Muzee"/>
 
-    <TextView
-        android:id="@+id/tvRezultat"
+    <Button
+        android:id="@+id/btnFavorite"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:textSize="16sp"
-        android:text="Niciun muzeu adăugat."/>
+        android:text="@string/muzee_favorite" />
+
+    <Button
+        android:id="@+id/btnSetari"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Setări" />
+
+
 
 </LinearLayout>

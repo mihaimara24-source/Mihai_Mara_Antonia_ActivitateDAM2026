@@ -1,5 +1,6 @@
 package com.example.lab4;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -47,13 +48,21 @@ public class AfisareMuzee extends AppCompatActivity {
 
         listView.setOnItemLongClickListener((parent, view, position, id) -> {
             MuzeuMaritim muzeu = listaMuzee.get(position);
-            if (muzeu.getId() != 0) {
-                dao.delete(muzeu);
-            }
-            listaMuzee.remove(position);
-            adapter.notifyDataSetChanged();
-            Toast.makeText(getApplicationContext(), "Muzeu șters!", Toast.LENGTH_SHORT).show();
+
+            SharedPreferences sp = getSharedPreferences("favorite", MODE_PRIVATE);
+            SharedPreferences.Editor editor = sp.edit();
+            editor.putString("muzeu_" + muzeu.getDenumire(),
+                    muzeu.getDenumire() + ";" + muzeu.getAnInfiintare() + ";" +
+                            muzeu.getCategorieBilet() + ";" + muzeu.isAreGhid());
+            editor.commit();
+
+            Toast.makeText(getApplicationContext(), "Adăugat la favorite!", Toast.LENGTH_SHORT).show();
             return true;
         });
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SetariHelper.aplica(this, findViewById(android.R.id.content));
     }
 }
